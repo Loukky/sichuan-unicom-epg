@@ -11,9 +11,11 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: build-epg
+  group: epg-pages
   cancel-in-progress: false
 
 jobs:
@@ -34,3 +36,22 @@ jobs:
             git commit -m "Update EPG $(TZ=Asia/Shanghai date +%F)"
             git push
           fi
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp epg.xml epg.xml.gz _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
