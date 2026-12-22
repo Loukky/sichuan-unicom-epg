@@ -35,7 +35,7 @@ XMLTV 的频道 `id` 使用官方 `ChannelId`，与现有四川 M3U 的 `tvg-id`
 
 GitHub Actions 只读取仓库里的 `source/epg.json`，**不访问四川联通接口**，也不需要 `curl`、Cookie、Token 或任何 Secret。
 
-`Build EPG` 只在 `source/epg.json`、`build_epg_xmltv.py`、`channels.json` 或工作流文件本身变化时触发，也可手动触发；仅修改 README 等文档不会运行构建或 Pages 部署。
+`Build EPG` 只在 `main` 分支的 `source/epg.json`、`build_epg_xmltv.py`、`channels.json` 或工作流文件本身变化时触发，也可手动触发；仅修改 README 等文档或 Dependabot 更新分支不会运行构建或 Pages 部署。
 
 ## source/epg.json 格式
 

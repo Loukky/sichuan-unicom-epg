@@ -2,6 +2,8 @@ name: Build EPG
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "source/epg.json"
       - "build_epg_xmltv.py"
