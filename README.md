@@ -25,15 +25,25 @@ XMLTV 的频道 `id` 使用的是官方 `ChannelId`，与现有四川 M3U 的 `t
 
 - 当前为 67 个频道；只覆盖官方接口实际返回节目单的频道，不是四川全部频道。
 - 每次运行抓取过去 7 天、今天和未来 3 天；时间是北京时间（`+0800`）。
-- GitHub Actions 每天北京时间约 08:17 自动更新，也可在 Actions 页面手动触发。
 - 官方接口没有节目简介，因此 XMLTV 只包含频道名、节目名、开始与结束时间。
-- 上游接口或 GitHub Actions 的网络环境变化可能导致更新失败；失败时保留上一次成功生成的节目单。
+- 仓库里的节目单是生成时的快照。该接口只接受国内运营商网络访问，GitHub 托管 runner 实测连接超时，因此需要在本机运行脚本更新，而不是由 GitHub Actions 抓取。
+- 上游接口或网络环境变化可能导致更新失败；失败时不要覆盖/推送旧的快照。
 
-重新生成（Python 3，无第三方依赖）：
+在本机重新生成（Python 3，无第三方依赖）：
 
 ```bash
 python build_epg_xmltv.py 7 3
 ```
+
+生成成功并确认 `epg.xml`、`epg.xml.gz` 有新时间段的节目后，提交并推送：
+
+```bash
+git add epg.xml epg.xml.gz
+git commit -m "Update EPG"
+git push
+```
+
+推送后 GitHub Pages 会自动重新发布，订阅地址不变。需要每天自动更新时，可用 Windows 任务计划程序定时执行生成和推送。
 
 `channels.json` 保存官方 `ChannelId` 到频道名称的映射，不包含任何播放地址。
 
