@@ -1,29 +1,20 @@
 #!/usr/bin/env python3
-"""Fetch Sichuan Unicom's channelPram JSON and emit XMLTV for rtp2httpd/Kodi/APTV."""
+"""Build XMLTV from router-collected source/epg.json for rtp2httpd/Kodi/APTV."""
 import gzip
 import json
-import sys
-import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-BASE = 'http://101.207.176.6/SCIPTV/channel_pram/1/{date}/channelPram.json?apkCode=4524'
+SOURCE = ROOT / 'source' / 'epg.json'
 TZ = timezone(timedelta(hours=8))
 
 
-def fetch_json(date):
-    req = urllib.request.Request(BASE.format(date=date), headers={'User-Agent': 'iptv-epg-builder/1.0'})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.load(r)
-
-
 def main():
-    days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
-    ahead = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    today = datetime.now(TZ).date()
-    dates = [(today + timedelta(days=i)).strftime('%Y%m%d') for i in range(-days, ahead + 1)]
+    source = json.loads(SOURCE.read_text(encoding='utf-8'))
+    if not isinstance(source, dict) or not source:
+        raise RuntimeError('source/epg.json must be a non-empty object keyed by date')
 
     names = json.loads((ROOT / 'channels.json').read_text(encoding='utf-8'))
 
@@ -31,9 +22,8 @@ def main():
     seen = set()
     channels_seen = set()
     stats = {}
-    for date in dates:
-        data = fetch_json(date)
-        if data.get('statu') != 200 or not isinstance(data.get('retValues'), list):
+    for date, data in sorted(source.items()):
+        if not isinstance(data, dict) or data.get('statu') != 200 or not isinstance(data.get('retValues'), list):
             raise RuntimeError(f'{date}: unexpected response')
         day_count = 0
         for item in data['retValues']:
@@ -72,8 +62,9 @@ def main():
     xml = b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n' + ET.tostring(tv, encoding='utf-8') + b'\n'
     (ROOT / 'epg.xml').write_bytes(xml)
     (ROOT / 'epg.xml.gz').write_bytes(gzip.compress(xml, compresslevel=9, mtime=0))
+    dates = sorted(source)
     print('dates', dates[0], '..', dates[-1], 'requested', len(dates))
-    print('fetch ok', len(stats), 'programmes', len(programmes), 'channels', len(channels_seen), 'xml_bytes', len(xml), 'gz_bytes', (ROOT / 'epg.xml.gz').stat().st_size)
+    print('source ok', len(stats), 'programmes', len(programmes), 'channels', len(channels_seen), 'xml_bytes', len(xml), 'gz_bytes', (ROOT / 'epg.xml.gz').stat().st_size)
     print('per_date', stats)
     # Re-parse as a check.
     root = ET.parse(ROOT / 'epg.xml').getroot()

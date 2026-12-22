@@ -1,0 +1,36 @@
+name: Build EPG
+
+on:
+  push:
+    paths:
+      - "source/epg.json"
+      - "build_epg_xmltv.py"
+      - "channels.json"
+      - ".github/workflows/build-epg.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-epg
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build XMLTV from source/epg.json
+        run: python3 build_epg_xmltv.py
+      - name: Commit updated XMLTV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epg.xml epg.xml.gz
+          if git diff --cached --quiet; then
+            echo "EPG unchanged"
+          else
+            git commit -m "Update EPG $(TZ=Asia/Shanghai date +%F)"
+            git push
+          fi
