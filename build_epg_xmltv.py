@@ -16,7 +16,7 @@ def main():
     if not isinstance(source, dict) or not source:
         raise RuntimeError('source/epg.json must be a non-empty object keyed by date')
 
-    names = json.loads((ROOT / 'channels.json').read_text(encoding='utf-8'))
+    names = json.loads((ROOT / 'source' / 'channels.json').read_text(encoding='utf-8'))
 
     programmes = []
     seen = set()

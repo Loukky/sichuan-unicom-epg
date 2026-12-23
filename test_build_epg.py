@@ -57,7 +57,7 @@ class BuildEpgTest(unittest.TestCase):
         if self.work.exists():
             shutil.rmtree(self.work)
         (self.work / 'source').mkdir(parents=True)
-        shutil.copyfile(ROOT / 'channels.json', self.work / 'channels.json')
+        shutil.copyfile(ROOT / 'source' / 'channels.json', self.work / 'source' / 'channels.json')
         spec = importlib.util.spec_from_file_location('builder_under_test', ROOT / 'build_epg_xmltv.py')
         self.builder = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.builder)
