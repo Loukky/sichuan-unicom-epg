@@ -7,7 +7,6 @@ on:
     paths:
       - "source/epg.json"
       - "build_epg_xmltv.py"
-      - "channels.json"
       - ".github/workflows/build-epg.yml"
   workflow_dispatch:
 
