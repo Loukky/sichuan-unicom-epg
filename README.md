@@ -27,15 +27,18 @@ XMLTV 的频道 `id` 使用官方 `ChannelId`，与现有四川 M3U 的 `tvg-id`
 采集器
   -> 抓取过去 7 天、今天、未来 3 天共 11 份官方 channelPram 原始 JSON
   -> 合并后整文件覆盖 source/epg.json
+  -> 抓取最新省级和 21 个地市频道清单，只保留 ChannelId 与名称
+  -> 覆盖 source/channels.json
+  -> 两个源文件放在同一次提交中
   -> GitHub Actions（push 到 source/epg.json 或手动触发）
-  -> 运行 build_epg_xmltv.py 读取 source/epg.json
+  -> 运行 build_epg_xmltv.py 读取 source/epg.json 和 source/channels.json
   -> 自动提交 epg.xml 和 epg.xml.gz
   -> 同一工作流部署 GitHub Pages，订阅地址不变
 ```
 
-GitHub Actions 只读取仓库里的 `source/epg.json`，**不访问四川联通接口**，也不需要 `curl`、Cookie、Token 或任何 Secret。
+GitHub Actions 只读取仓库里的 `source/epg.json` 和 `source/channels.json`，**不访问四川联通接口**，也不需要 `curl`、Cookie、Token 或任何 Secret。
 
-`Build EPG` 只在 `main` 分支的 `source/epg.json`、`build_epg_xmltv.py`、`channels.json` 或工作流文件本身变化时触发，也可手动触发；仅修改 README 等文档或 Dependabot 更新分支不会运行构建或 Pages 部署。
+`Build EPG` 只在 `main` 分支的 `source/epg.json`、`build_epg_xmltv.py` 或工作流文件本身变化时触发，也可手动触发；`source/channels.json` 单独变化不触发构建，仅修改 README 等文档或 Dependabot 更新分支也不会运行构建或 Pages 部署。
 
 ## source/epg.json 格式
 
@@ -70,8 +73,8 @@ GitHub Actions 只读取仓库里的 `source/epg.json`，**不访问四川联通
 
 - 日期键覆盖过去 7 天、今天和未来 3 天，共 11 个。
 - 节目时间为北京时间，`Duration` 单位为秒；转换脚本据此生成 `+0800` 的 XMLTV 起止时间。
-- `channels.json` 保留官方 `ChannelId` 到频道名称的映射，不包含播放地址；转换不依赖上游接口也能补齐频道名。
-- 采集器每次整文件覆盖 `source/epg.json`，由 GitHub 保存历史版本。
+- `source/channels.json` 保留官方 `ChannelId` 到频道名称的映射，不包含播放地址；转换不依赖上游接口也能补齐频道名。
+- 采集器每次整文件覆盖 `source/epg.json` 和 `source/channels.json`，由 GitHub 保存历史版本。
 
 ## 本地生成与测试
 

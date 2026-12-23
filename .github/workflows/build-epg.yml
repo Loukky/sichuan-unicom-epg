@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Build XMLTV from source/epg.json
+      - name: Build XMLTV from source data
         run: python3 build_epg_xmltv.py
       - name: Commit updated XMLTV
         run: |
