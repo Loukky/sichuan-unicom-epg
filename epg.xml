@@ -71734,8 +71734,14 @@
   <programme start="20261227235900 +0800" stop="20261228000000 +0800" channel="f4833cd6-006d-4bc7-8d2b-a7f9d94f8bac">
     <title>节目结束</title>
   </programme>
+  <programme start="20261228000000 +0800" stop="20261228003000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228000000 +0800" stop="20261228001000 +0800" channel="00000001000000050000000000011958">
     <title>体育大思政课Ⅱ(1)</title>
+  </programme>
+  <programme start="20261228000000 +0800" stop="20261228001600 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>精彩音乐汇</title>
   </programme>
   <programme start="20261228000000 +0800" stop="20261228003800 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>护卫者1（首播）</title>
@@ -71746,11 +71752,20 @@
   <programme start="20261228001500 +0800" stop="20261228003500 +0800" channel="00000001000000050000000000011958">
     <title>闪耀职教</title>
   </programme>
+  <programme start="20261228001600 +0800" stop="20261228011200 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>CCTV音乐厅</title>
+  </programme>
+  <programme start="20261228003000 +0800" stop="20261228010000 +0800" channel="00000001000000050000000000009925">
+    <title>锋向标</title>
+  </programme>
   <programme start="20261228003500 +0800" stop="20261228010000 +0800" channel="00000001000000050000000000011958">
     <title>冠军食堂</title>
   </programme>
   <programme start="20261228003800 +0800" stop="20261228010500 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>护卫者 2（首播）</title>
+  </programme>
+  <programme start="20261228010000 +0800" stop="20261228013000 +0800" channel="00000001000000050000000000009925">
+    <title>非洲直播室</title>
   </programme>
   <programme start="20261228010000 +0800" stop="20261228011000 +0800" channel="00000001000000050000000000011958">
     <title>纪录片</title>
@@ -71761,14 +71776,29 @@
   <programme start="20261228011000 +0800" stop="20261228015500 +0800" channel="00000001000000050000000000011958">
     <title>职教中国</title>
   </programme>
+  <programme start="20261228011200 +0800" stop="20261228014700 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>风华国乐</title>
+  </programme>
+  <programme start="20261228013000 +0800" stop="20261228020000 +0800" channel="00000001000000050000000000009925">
+    <title>非洲人物</title>
+  </programme>
   <programme start="20261228013500 +0800" stop="20261228023600 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>遍地书香 2（重播）</title>
+  </programme>
+  <programme start="20261228014700 +0800" stop="20261228055800 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>再见</title>
   </programme>
   <programme start="20261228015500 +0800" stop="20261228022000 +0800" channel="00000001000000050000000000011958">
     <title>家长朋友圈</title>
   </programme>
+  <programme start="20261228020000 +0800" stop="20261228023000 +0800" channel="00000001000000050000000000009925">
+    <title>锋向标</title>
+  </programme>
   <programme start="20261228022000 +0800" stop="20261228025000 +0800" channel="00000001000000050000000000011958">
     <title>安全动起来</title>
+  </programme>
+  <programme start="20261228023000 +0800" stop="20261228030000 +0800" channel="00000001000000050000000000009925">
+    <title>对话非洲</title>
   </programme>
   <programme start="20261228023600 +0800" stop="20261228025700 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>遍地书香 3（重播）</title>
@@ -71779,8 +71809,14 @@
   <programme start="20261228025700 +0800" stop="20261228032700 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>健康高原（重播）</title>
   </programme>
+  <programme start="20261228030000 +0800" stop="20261228033000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228032700 +0800" stop="20261228034300 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>央视新闻联播译制版（重播）</title>
+  </programme>
+  <programme start="20261228033000 +0800" stop="20261228040000 +0800" channel="00000001000000050000000000009925">
+    <title>传承中国</title>
   </programme>
   <programme start="20261228033500 +0800" stop="20261228034500 +0800" channel="00000001000000050000000000011958">
     <title>纪录片</title>
@@ -71791,11 +71827,17 @@
   <programme start="20261228034500 +0800" stop="20261228041500 +0800" channel="00000001000000050000000000011958">
     <title>冠军食堂</title>
   </programme>
+  <programme start="20261228040000 +0800" stop="20261228043000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228041200 +0800" stop="20261228045700 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>雪域高原（重播）</title>
   </programme>
   <programme start="20261228041500 +0800" stop="20261228045500 +0800" channel="00000001000000050000000000011958">
     <title>职教中国</title>
+  </programme>
+  <programme start="20261228043000 +0800" stop="20261228050000 +0800" channel="00000001000000050000000000009925">
+    <title>旅游指南</title>
   </programme>
   <programme start="20261228045500 +0800" stop="20261228050500 +0800" channel="00000001000000050000000000011958">
     <title>纪录片</title>
@@ -71803,8 +71845,14 @@
   <programme start="20261228045700 +0800" stop="20261228054300 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>岗日杂塘</title>
   </programme>
+  <programme start="20261228050000 +0800" stop="20261228053000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228050500 +0800" stop="20261228053500 +0800" channel="00000001000000050000000000011958">
     <title>体育大思政课</title>
+  </programme>
+  <programme start="20261228053000 +0800" stop="20261228060000 +0800" channel="00000001000000050000000000009925">
+    <title>亚洲观察</title>
   </programme>
   <programme start="20261228053500 +0800" stop="20261228060000 +0800" channel="00000001000000050000000000011958">
     <title>安全动起来</title>
@@ -71812,8 +71860,17 @@
   <programme start="20261228054300 +0800" stop="20261228063000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>九九 27</title>
   </programme>
+  <programme start="20261228055800 +0800" stop="20261228060000 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>中华人民共和国国歌</title>
+  </programme>
+  <programme start="20261228060000 +0800" stop="20261228070000 +0800" channel="00000001000000050000000000009925">
+    <title>美洲观察</title>
+  </programme>
   <programme start="20261228060000 +0800" stop="20261228062000 +0800" channel="00000001000000050000000000011958">
     <title>金牌体育课</title>
+  </programme>
+  <programme start="20261228060000 +0800" stop="20261228070000 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>精彩音乐汇</title>
   </programme>
   <programme start="20261228062000 +0800" stop="20261228070000 +0800" channel="00000001000000050000000000011958">
     <title>职教中国</title>
@@ -71821,11 +71878,20 @@
   <programme start="20261228063000 +0800" stop="20261228070000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>格桑花开（重播）</title>
   </programme>
+  <programme start="20261228070000 +0800" stop="20261228073000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228070000 +0800" stop="20261228073000 +0800" channel="00000001000000050000000000011958">
     <title>闪亮的职教</title>
   </programme>
+  <programme start="20261228070000 +0800" stop="20261228082600 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>全球中文音乐榜上榜</title>
+  </programme>
   <programme start="20261228070000 +0800" stop="20261228073000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>国歌 + 央视新闻联播译制版（重播）</title>
+  </programme>
+  <programme start="20261228073000 +0800" stop="20261228080000 +0800" channel="00000001000000050000000000009925">
+    <title>非洲人物</title>
   </programme>
   <programme start="20261228073000 +0800" stop="20261228080000 +0800" channel="00000001000000050000000000011958">
     <title>体谈</title>
@@ -71836,23 +71902,44 @@
   <programme start="20261228075800 +0800" stop="20261228082700 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>康巴欢乐汇（重播）</title>
   </programme>
+  <programme start="20261228080000 +0800" stop="20261228083000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228080000 +0800" stop="20261228083000 +0800" channel="00000001000000050000000000011958">
     <title>风驰电掣</title>
+  </programme>
+  <programme start="20261228082600 +0800" stop="20261228090500 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>风华国乐</title>
   </programme>
   <programme start="20261228082700 +0800" stop="20261228090000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>格桑花开（重播）</title>
   </programme>
+  <programme start="20261228083000 +0800" stop="20261228090000 +0800" channel="00000001000000050000000000009925">
+    <title>传承中国</title>
+  </programme>
   <programme start="20261228083000 +0800" stop="20261228091500 +0800" channel="00000001000000050000000000011958">
     <title>一职为你</title>
+  </programme>
+  <programme start="20261228090000 +0800" stop="20261228093000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
   </programme>
   <programme start="20261228090000 +0800" stop="20261228100000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 19</title>
   </programme>
+  <programme start="20261228090500 +0800" stop="20261228102100 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>合唱先锋</title>
+  </programme>
   <programme start="20261228091500 +0800" stop="20261228093000 +0800" channel="00000001000000050000000000011958">
     <title>墨香</title>
   </programme>
+  <programme start="20261228093000 +0800" stop="20261228100000 +0800" channel="00000001000000050000000000009925">
+    <title>锋向标</title>
+  </programme>
   <programme start="20261228093000 +0800" stop="20261228100000 +0800" channel="00000001000000050000000000011958">
     <title>冠军说</title>
+  </programme>
+  <programme start="20261228100000 +0800" stop="20261228103000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
   </programme>
   <programme start="20261228100000 +0800" stop="20261228103000 +0800" channel="00000001000000050000000000011958">
     <title>球缘天下</title>
@@ -71860,8 +71947,17 @@
   <programme start="20261228100000 +0800" stop="20261228110000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 20</title>
   </programme>
+  <programme start="20261228102100 +0800" stop="20261228113600 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>精彩音乐汇</title>
+  </programme>
+  <programme start="20261228103000 +0800" stop="20261228110000 +0800" channel="00000001000000050000000000009925">
+    <title>旅游指南</title>
+  </programme>
   <programme start="20261228103000 +0800" stop="20261228110000 +0800" channel="00000001000000050000000000011958">
     <title>炫动赛场</title>
+  </programme>
+  <programme start="20261228110000 +0800" stop="20261228111500 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
   </programme>
   <programme start="20261228110000 +0800" stop="20261228113000 +0800" channel="00000001000000050000000000011958">
     <title>动起来一起闪亮</title>
@@ -71869,11 +71965,23 @@
   <programme start="20261228110000 +0800" stop="20261228115300 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 21</title>
   </programme>
+  <programme start="20261228111500 +0800" stop="20261228113000 +0800" channel="00000001000000050000000000009925">
+    <title>环球体育</title>
+  </programme>
+  <programme start="20261228113000 +0800" stop="20261228120000 +0800" channel="00000001000000050000000000009925">
+    <title>视点</title>
+  </programme>
   <programme start="20261228113000 +0800" stop="20261228120000 +0800" channel="00000001000000050000000000011958">
     <title>动起来一起闪亮</title>
   </programme>
+  <programme start="20261228113600 +0800" stop="20261228135200 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>中国唱将</title>
+  </programme>
   <programme start="20261228115300 +0800" stop="20261228121400 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 22</title>
+  </programme>
+  <programme start="20261228120000 +0800" stop="20261228130000 +0800" channel="00000001000000050000000000009925">
+    <title>环球瞭望</title>
   </programme>
   <programme start="20261228120000 +0800" stop="20261228123000 +0800" channel="00000001000000050000000000011958">
     <title>冠军食堂</title>
@@ -71884,11 +71992,26 @@
   <programme start="20261228123000 +0800" stop="20261228130000 +0800" channel="00000001000000050000000000011958">
     <title>冠军食堂</title>
   </programme>
+  <programme start="20261228130000 +0800" stop="20261228131500 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228130000 +0800" stop="20261228140500 +0800" channel="00000001000000050000000000011958">
     <title>田径风云</title>
   </programme>
+  <programme start="20261228131500 +0800" stop="20261228133000 +0800" channel="00000001000000050000000000009925">
+    <title>环球体育</title>
+  </programme>
+  <programme start="20261228133000 +0800" stop="20261228140000 +0800" channel="00000001000000050000000000009925">
+    <title>中国再发现</title>
+  </programme>
   <programme start="20261228133200 +0800" stop="20261228142100 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 23</title>
+  </programme>
+  <programme start="20261228135200 +0800" stop="20261228154300 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>影视留声机</title>
+  </programme>
+  <programme start="20261228140000 +0800" stop="20261228143000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
   </programme>
   <programme start="20261228140500 +0800" stop="20261228143000 +0800" channel="00000001000000050000000000011958">
     <title>金牌体育课</title>
@@ -71896,8 +72019,14 @@
   <programme start="20261228142100 +0800" stop="20261228150200 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 24</title>
   </programme>
+  <programme start="20261228143000 +0800" stop="20261228150000 +0800" channel="00000001000000050000000000009925">
+    <title>锋向标</title>
+  </programme>
   <programme start="20261228143000 +0800" stop="20261228150000 +0800" channel="00000001000000050000000000011958">
     <title>闪亮的职教</title>
+  </programme>
+  <programme start="20261228150000 +0800" stop="20261228153000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
   </programme>
   <programme start="20261228150000 +0800" stop="20261228155000 +0800" channel="00000001000000050000000000011958">
     <title>一职为你</title>
@@ -71905,23 +72034,44 @@
   <programme start="20261228150200 +0800" stop="20261228155800 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 25</title>
   </programme>
+  <programme start="20261228153000 +0800" stop="20261228160000 +0800" channel="00000001000000050000000000009925">
+    <title>环球体育</title>
+  </programme>
+  <programme start="20261228154300 +0800" stop="20261228165900 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>民歌·中国</title>
+  </programme>
   <programme start="20261228155000 +0800" stop="20261228161500 +0800" channel="00000001000000050000000000011958">
     <title>家长朋友圈</title>
   </programme>
   <programme start="20261228155800 +0800" stop="20261228165900 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 26</title>
   </programme>
+  <programme start="20261228160000 +0800" stop="20261228161500 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
+  <programme start="20261228161500 +0800" stop="20261228170000 +0800" channel="00000001000000050000000000009925">
+    <title>全球财经</title>
+  </programme>
   <programme start="20261228161500 +0800" stop="20261228170000 +0800" channel="00000001000000050000000000011958">
     <title>职教中国</title>
   </programme>
+  <programme start="20261228165900 +0800" stop="20261228181400 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>精彩音乐汇</title>
+  </programme>
   <programme start="20261228165900 +0800" stop="20261228174900 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>西游记 27</title>
+  </programme>
+  <programme start="20261228170000 +0800" stop="20261228173000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
   </programme>
   <programme start="20261228170000 +0800" stop="20261228172500 +0800" channel="00000001000000050000000000011958">
     <title>闪耀职教</title>
   </programme>
   <programme start="20261228172500 +0800" stop="20261228173000 +0800" channel="00000001000000050000000000011958">
     <title>纪录片</title>
+  </programme>
+  <programme start="20261228173000 +0800" stop="20261228180000 +0800" channel="00000001000000050000000000009925">
+    <title>文化速递</title>
   </programme>
   <programme start="20261228173000 +0800" stop="20261228180000 +0800" channel="00000001000000050000000000011958">
     <title>闪耀职教</title>
@@ -71932,11 +72082,20 @@
   <programme start="20261228175900 +0800" stop="20261228181200 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>巧手鲁班 14（首播）</title>
   </programme>
+  <programme start="20261228180000 +0800" stop="20261228181500 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228180000 +0800" stop="20261228183000 +0800" channel="00000001000000050000000000011958">
     <title>球缘天下</title>
   </programme>
   <programme start="20261228181200 +0800" stop="20261228182500 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>巧手鲁班15（首播）</title>
+  </programme>
+  <programme start="20261228181400 +0800" stop="20261228193000 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>精彩音乐汇</title>
+  </programme>
+  <programme start="20261228181500 +0800" stop="20261228190000 +0800" channel="00000001000000050000000000009925">
+    <title>非洲直播室</title>
   </programme>
   <programme start="20261228182500 +0800" stop="20261228185200 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>康巴欢乐汇（首播）</title>
@@ -71947,17 +72106,32 @@
   <programme start="20261228185200 +0800" stop="20261228191600 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>健康高原 + 天气预报（首播）</title>
   </programme>
+  <programme start="20261228190000 +0800" stop="20261228193000 +0800" channel="00000001000000050000000000009925">
+    <title>亚洲直播室</title>
+  </programme>
   <programme start="20261228190000 +0800" stop="20261228193000 +0800" channel="00000001000000050000000000011958">
     <title>e体资讯</title>
   </programme>
   <programme start="20261228191600 +0800" stop="20261228194600 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>启米时间（首播）</title>
   </programme>
+  <programme start="20261228193000 +0800" stop="20261228200000 +0800" channel="00000001000000050000000000009925">
+    <title>对话</title>
+  </programme>
   <programme start="20261228193000 +0800" stop="20261228203000 +0800" channel="00000001000000050000000000011958">
     <title>青春训练营</title>
   </programme>
+  <programme start="20261228193000 +0800" stop="20261228203500 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>CCTV音乐厅</title>
+  </programme>
   <programme start="20261228194600 +0800" stop="20261228203000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>遍地书香 4（首播）</title>
+  </programme>
+  <programme start="20261228200000 +0800" stop="20261228201500 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
+  <programme start="20261228201500 +0800" stop="20261228210000 +0800" channel="00000001000000050000000000009925">
+    <title>中国24小时</title>
   </programme>
   <programme start="20261228203000 +0800" stop="20261228213000 +0800" channel="00000001000000050000000000011958">
     <title>青春训练营</title>
@@ -71965,8 +72139,17 @@
   <programme start="20261228203000 +0800" stop="20261228211500 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>遍地书香 5（首播）</title>
   </programme>
+  <programme start="20261228203500 +0800" stop="20261228215000 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>国音正青春</title>
+  </programme>
+  <programme start="20261228210000 +0800" stop="20261228213000 +0800" channel="00000001000000050000000000009925">
+    <title>全球财经</title>
+  </programme>
   <programme start="20261228211500 +0800" stop="20261228213000 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>康巴卫视新闻（首播）</title>
+  </programme>
+  <programme start="20261228213000 +0800" stop="20261228220000 +0800" channel="00000001000000050000000000009925">
+    <title>视点</title>
   </programme>
   <programme start="20261228213000 +0800" stop="20261228220000 +0800" channel="00000001000000050000000000011958">
     <title>青春训练营</title>
@@ -71974,11 +72157,20 @@
   <programme start="20261228213000 +0800" stop="20261228220200 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>央视新闻联播译制版（首播）</title>
   </programme>
+  <programme start="20261228215000 +0800" stop="20261228230500 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>精彩音乐汇</title>
+  </programme>
+  <programme start="20261228220000 +0800" stop="20261228223000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228220000 +0800" stop="20261228223000 +0800" channel="00000001000000050000000000011958">
     <title>球缘天下</title>
   </programme>
   <programme start="20261228220200 +0800" stop="20261228223600 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>天气预报 + 启米时间（首播）</title>
+  </programme>
+  <programme start="20261228223000 +0800" stop="20261228230000 +0800" channel="00000001000000050000000000009925">
+    <title>世界观察</title>
   </programme>
   <programme start="20261228223000 +0800" stop="20261228230000 +0800" channel="00000001000000050000000000011958">
     <title>动起来一起闪亮</title>
@@ -71986,11 +72178,20 @@
   <programme start="20261228223600 +0800" stop="20261228230500 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>康巴欢乐汇（重播）</title>
   </programme>
+  <programme start="20261228230000 +0800" stop="20261228233000 +0800" channel="00000001000000050000000000009925">
+    <title>今日世界</title>
+  </programme>
   <programme start="20261228230000 +0800" stop="20261228233000 +0800" channel="00000001000000050000000000011958">
     <title>体谈</title>
   </programme>
+  <programme start="20261228230500 +0800" stop="20261229000000 +0800" channel="2c5cd8eb-4b8d-4442-8871-a6f018670502">
+    <title>CCTV音乐厅</title>
+  </programme>
   <programme start="20261228230500 +0800" stop="20261228235100 +0800" channel="dca95cca-2a24-48b4-a899-277c9447a757">
     <title>护卫者 3（首播）</title>
+  </programme>
+  <programme start="20261228233000 +0800" stop="20261229000000 +0800" channel="00000001000000050000000000009925">
+    <title>文化速递</title>
   </programme>
   <programme start="20261228233000 +0800" stop="20261229000000 +0800" channel="00000001000000050000000000011958">
     <title>体育大思政课</title>
