@@ -34,7 +34,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "EPG unchanged"
           else
-            git commit -m "Update EPG $(TZ=Asia/Shanghai date +%F)"
+            git commit -m "Update EPG $(TZ=Asia/Shanghai date '+%F %T')"
             git push
           fi
       - name: Prepare Pages artifact
