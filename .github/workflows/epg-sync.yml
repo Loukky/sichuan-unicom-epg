@@ -30,9 +30,6 @@ jobs:
           # Both scripts use only the Python standard library.
           python-version: "3.12"
       - name: Collect channels and EPG into staging directory
-        env:
-          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: python3 epg-sync.py --output-dir "$RUNNER_TEMP/epg-stage"
       - name: Build and validate XMLTV in staging directory
         run: python3 build_epg_xmltv.py "$RUNNER_TEMP/epg-stage"

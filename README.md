@@ -25,15 +25,14 @@ XMLTV 的频道 `id` 使用官方 `ChannelId`，与现有四川 M3U 的 `tvg-id`
 
 ```text
 EPG Sync（GitHub Actions，手动或定时触发）
-  -> 通过上游接口获取频道清单和 EPG 数据
-  -> 在临时目录整理、校验并生成 XMLTV
-  -> 全部成功后统一提交更新；没有变化时不创建提交
+  -> 从上游获取数据
+  -> 整理、校验并更新仓库
   -> 部署 GitHub Pages，订阅地址不变
 ```
 
 `EPG Sync`（`.github/workflows/epg-sync.yml`）每天北京时间 01:00、09:00、17:00 运行，对应 UTC cron `0 17 * * *`、`0 1 * * *`、`0 9 * * *`；也可以在 Actions 页面手动运行。GitHub 的定时任务可能因平台负载延迟。任一接口请求、响应校验或 XMLTV 构建失败都会使工作流失败，不会改动或提交仓库里的正式数据。频道清单未变化而 EPG 有更新时仍会提交 EPG 更新，反之亦然；两者都有变化时合并在同一次提交中。
 
-工作流从 GitHub Repository Secrets 读取 `CF_ACCESS_CLIENT_ID` 和 `CF_ACCESS_CLIENT_SECRET`，只在采集步骤通过环境变量传给 `epg-sync.py`；凭据不写入仓库或日志，错误输出中的凭据会被脱敏。两个 Python 脚本只使用标准库，工作流只安装 Python 解释器，不需要第三方包。
+两个 Python 脚本只使用标准库，工作流只安装 Python 解释器，不需要第三方包。
 
 仓库只保留 `EPG Sync` 一个工作流，XMLTV 构建、提交和 Pages 部署都在其中一次完成。
 
@@ -84,7 +83,7 @@ python3 -m unittest -v test_build_epg.py
 
 脚本输出 `epg.xml` 和 `epg.xml.gz`，保持原有 XMLTV 格式、频道映射、北京时间处理和秒级时长换算，并在结束前重新解析 XML 自检。`test_build_epg.py` 用内置示例 JSON 在临时目录测试解析、频道名映射、起止时间、GZIP 一致性及异常源校验。
 
-如需在本地试跑采集（需要自行在环境中提供两个 Secrets，勿写入仓库）：
+如需在本地试跑采集：
 
 ```bash
 python3 epg-sync.py --output-dir /tmp/epg-stage
