@@ -300,4 +300,4 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as e:
         print("任务失败:", safe_error(e))
-        raise
+        sys.exit(1)
