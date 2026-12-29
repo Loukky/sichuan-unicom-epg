@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Collect Sichuan Unicom EPG through the upstream reverse proxy into a temporary directory.
+"""Collect Sichuan Unicom EPG from the configured upstream into a temporary directory.
 
-Only the Python standard library is used. No credentials are required.
+Only the Python standard library is used. The upstream base URL is read from the
+UPSTREAM_HOST environment variable and is never printed.
 """
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
-PROXY_BASE = "http://[REDACTED_UPSTREAM]/"
-BASE_URL = (
-    PROXY_BASE + "SCIPTV/channel_pram/1/"
-    "{date}/channelPram.json"
-)
-CHANNELS_URL = PROXY_BASE + "SCIPTV/channel/1/channel.json"
-AREA_CHANNELS_URL = PROXY_BASE + "SCIPTV/channel_area/1/{code}/channel.json"
+EPG_PATH = "SCIPTV/channel_pram/1/{date}/channelPram.json"
+CHANNELS_PATH = "SCIPTV/channel/1/channel.json"
+AREA_CHANNELS_PATH = "SCIPTV/channel_area/1/{code}/channel.json"
+UPSTREAM_BASE = ""
 REQUEST_TIMEOUT = 60
 MAX_ATTEMPTS = 3
 
@@ -46,6 +46,34 @@ AREAS = (
     ("626000", "甘孜"),
     ("615000", "凉山"),
 )
+
+
+def load_upstream_base():
+    value = os.environ.get("UPSTREAM_HOST", "").strip()
+
+    if not value:
+        raise RuntimeError("缺少环境变量: UPSTREAM_HOST")
+
+    if any(ch.isspace() or ch in "\0" for ch in value):
+        raise RuntimeError("环境变量包含非法字符: UPSTREAM_HOST")
+
+    parts = urlsplit(value)
+    if (
+        parts.scheme not in ("http", "https")
+        or not parts.netloc
+        or parts.query
+        or parts.fragment
+    ):
+        raise RuntimeError("环境变量格式错误: UPSTREAM_HOST")
+
+    return value.rstrip("/") + "/"
+
+
+def redact(message):
+    host = os.environ.get("UPSTREAM_HOST", "").strip()
+    if host:
+        message = message.replace(host.rstrip("/"), "[UPSTREAM_HOST]")
+    return message
 
 
 def http_request(url, method="GET", data=None, headers=None):
@@ -79,7 +107,7 @@ def fetch_json(url, label):
                 "获取失败:",
                 label,
                 "第 " + str(attempt) + "/" + str(MAX_ATTEMPTS) + " 次:",
-                str(e)
+                redact(str(e))
             )
             if attempt < MAX_ATTEMPTS:
                 delay = 3 * attempt
@@ -87,7 +115,7 @@ def fetch_json(url, label):
                 time.sleep(delay)
 
     raise RuntimeError(
-        "无法获取数据: " + label + ": " + str(last_error)
+        "无法获取数据: " + label + ": " + redact(str(last_error))
     )
 
 
@@ -129,7 +157,7 @@ def fetch_channels():
 
     # 省级和地市的 channel.json 都已合并 4K.json + hd.json，格式与单类型文件相同。
     label = "channels/channel.json"
-    groups = require_ok(fetch_json(CHANNELS_URL, label), label)
+    groups = require_ok(fetch_json(UPSTREAM_BASE + CHANNELS_PATH, label), label)
     all_groups = [
         group
         for group in groups
@@ -144,7 +172,7 @@ def fetch_channels():
 
     for code, area_name in AREAS:
         label = "channels/area/" + area_name
-        url = AREA_CHANNELS_URL.format(code=code)
+        url = UPSTREAM_BASE + AREA_CHANNELS_PATH.format(code=code)
 
         groups = require_ok(fetch_json(url, label), label)
         group = groups[0] if groups else None
@@ -205,7 +233,7 @@ def require_epg(result, label):
 
 
 def fetch_day(day):
-    return require_epg(fetch_json(BASE_URL.format(date=day), day), day)
+    return require_epg(fetch_json(UPSTREAM_BASE + EPG_PATH.format(date=day), day), day)
 
 
 def collect_epg(today):
@@ -234,6 +262,8 @@ def collect_epg(today):
 
 
 def main(argv=None):
+    global UPSTREAM_BASE
+
     parser = argparse.ArgumentParser(
         description="采集四川联通 EPG 和频道清单到临时目录"
     )
@@ -244,9 +274,10 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
+    UPSTREAM_BASE = load_upstream_base()
+
     now = datetime.now(BEIJING)
     print("北京时间:", now.strftime("%Y-%m-%d %H:%M:%S"))
-    print("代理入口:", PROXY_BASE)
 
     channel_content = collect_channels()
     epg_content = collect_epg(now.date())
@@ -263,5 +294,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:
-        print("任务失败:", str(e))
+        print("任务失败:", redact(str(e)))
         sys.exit(1)
