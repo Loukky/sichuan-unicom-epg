@@ -1,0 +1,100 @@
+name: EPG Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions cron uses UTC; Asia/Shanghai is UTC+8.
+    - cron: "0 17 * * *" # 01:00 next day in Asia/Shanghai
+    - cron: "0 1 * * *"  # 09:00 in Asia/Shanghai
+    - cron: "0 9 * * *"  # 17:00 in Asia/Shanghai
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Serialize runs so commits and Pages deploys do not race.
+concurrency:
+  group: epg-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          # Both scripts use only the Python standard library.
+          python-version: "3.12"
+      - name: Collect channels and EPG into staging directory
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python3 epg-sync.py --output-dir "$RUNNER_TEMP/epg-stage"
+      - name: Build and validate XMLTV in staging directory
+        run: python3 build_epg_xmltv.py "$RUNNER_TEMP/epg-stage"
+      - name: Promote validated outputs
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/epg-stage"
+          cp "$stage/source/epg.json" source/epg.json
+          cp "$stage/source/channels.json" source/channels.json
+          cp "$stage/epg.xml" epg.xml
+          cp "$stage/epg.xml.gz" epg.xml.gz
+      - name: Commit updated EPG data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/epg.json source/channels.json epg.xml epg.xml.gz
+
+          changed="$(git diff --cached --name-only)"
+          if [ -z "$changed" ]; then
+            echo "EPG data unchanged"
+            exit 0
+          fi
+
+          epg_changed=0
+          channels_changed=0
+          if grep -qxF "source/epg.json" <<< "$changed"; then
+            epg_changed=1
+          fi
+          if grep -qxF "source/channels.json" <<< "$changed"; then
+            channels_changed=1
+          fi
+
+          stamp="$(TZ=Asia/Shanghai date '+%F %T')"
+          if [ "$epg_changed" -eq 1 ] && [ "$channels_changed" -eq 1 ]; then
+            message="Update EPG and channels $stamp"
+          elif [ "$epg_changed" -eq 1 ]; then
+            message="Update EPG $stamp"
+          elif [ "$channels_changed" -eq 1 ]; then
+            message="Update channels $stamp"
+          else
+            message="Update EPG outputs $stamp"
+          fi
+
+          git commit -m "$message"
+          git push
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp epg.xml epg.xml.gz _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

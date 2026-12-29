@@ -24,21 +24,18 @@ XMLTV 的频道 `id` 使用官方 `ChannelId`，与现有四川 M3U 的 `tvg-id`
 ## 数据流程
 
 ```text
-采集器
-  -> 抓取过去 7 天、今天、未来 3 天共 11 份官方 channelPram 原始 JSON
-  -> 合并后整文件覆盖 source/epg.json
-  -> 抓取最新省级和 21 个地市频道清单，只保留 ChannelId 与名称
-  -> 覆盖 source/channels.json
-  -> 两个源文件放在同一次提交中
-  -> GitHub Actions（push 到 source/epg.json 或手动触发）
-  -> 运行 build_epg_xmltv.py 读取 source/epg.json 和 source/channels.json
-  -> 自动提交 epg.xml 和 epg.xml.gz
-  -> 同一工作流部署 GitHub Pages，订阅地址不变
+EPG Sync（GitHub Actions，手动或定时触发）
+  -> 通过上游接口获取频道清单和 EPG 数据
+  -> 在临时目录整理、校验并生成 XMLTV
+  -> 全部成功后统一提交更新；没有变化时不创建提交
+  -> 部署 GitHub Pages，订阅地址不变
 ```
 
-GitHub Actions 只读取仓库里的 `source/epg.json` 和 `source/channels.json`，**不访问四川联通接口**，也不需要 `curl`、Cookie、Token 或任何 Secret。
+`EPG Sync`（`.github/workflows/epg-sync.yml`）每天北京时间 01:00、09:00、17:00 运行，对应 UTC cron `0 17 * * *`、`0 1 * * *`、`0 9 * * *`；也可以在 Actions 页面手动运行。GitHub 的定时任务可能因平台负载延迟。任一接口请求、响应校验或 XMLTV 构建失败都会使工作流失败，不会改动或提交仓库里的正式数据。频道清单未变化而 EPG 有更新时仍会提交 EPG 更新，反之亦然；两者都有变化时合并在同一次提交中。
 
-`Build EPG` 只在 `main` 分支的 `source/epg.json`、`build_epg_xmltv.py` 或工作流文件本身变化时触发，也可手动触发；`source/channels.json` 单独变化不触发构建，仅修改 README 等文档或 Dependabot 更新分支也不会运行构建或 Pages 部署。
+工作流从 GitHub Repository Secrets 读取 `CF_ACCESS_CLIENT_ID` 和 `CF_ACCESS_CLIENT_SECRET`，只在采集步骤通过环境变量传给 `epg-sync.py`；凭据不写入仓库或日志，错误输出中的凭据会被脱敏。两个 Python 脚本只使用标准库，工作流只安装 Python 解释器，不需要第三方包。
+
+仓库只保留 `EPG Sync` 一个工作流，XMLTV 构建、提交和 Pages 部署都在其中一次完成。
 
 ## source/epg.json 格式
 
@@ -78,7 +75,7 @@ GitHub Actions 只读取仓库里的 `source/epg.json` 和 `source/channels.json
 
 ## 本地生成与测试
 
-需要 Python 3，无第三方依赖；读取 `source/epg.json` 前请确认文件已更新：
+需要 Python 3，无第三方依赖。`build_epg_xmltv.py` 不带参数时读取仓库的 `source/` 并写入仓库根目录；传入目录参数时读取 `<目录>/source/`，只向该目录写入 `epg.xml` 和 `epg.xml.gz`：
 
 ```bash
 python3 build_epg_xmltv.py
@@ -86,6 +83,15 @@ python3 -m unittest -v test_build_epg.py
 ```
 
 脚本输出 `epg.xml` 和 `epg.xml.gz`，保持原有 XMLTV 格式、频道映射、北京时间处理和秒级时长换算，并在结束前重新解析 XML 自检。`test_build_epg.py` 用内置示例 JSON 在临时目录测试解析、频道名映射、起止时间、GZIP 一致性及异常源校验。
+
+如需在本地试跑采集（需要自行在环境中提供两个 Secrets，勿写入仓库）：
+
+```bash
+python3 epg-sync.py --output-dir /tmp/epg-stage
+python3 build_epg_xmltv.py /tmp/epg-stage
+```
+
+采集和构建结果只写入 `/tmp/epg-stage`，不会直接改动仓库文件。
 
 ## 声明
 

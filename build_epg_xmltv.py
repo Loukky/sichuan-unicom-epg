@@ -2,6 +2,7 @@
 """Build XMLTV from router-collected source/epg.json for rtp2httpd/Kodi/APTV."""
 import gzip
 import json
+import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -11,12 +12,14 @@ SOURCE = ROOT / 'source' / 'epg.json'
 TZ = timezone(timedelta(hours=8))
 
 
-def main():
-    source = json.loads(SOURCE.read_text(encoding='utf-8'))
+def main(root_dir=None):
+    base = Path(root_dir).resolve() if root_dir is not None else ROOT
+    source_path = base / 'source' / 'epg.json' if root_dir is not None else SOURCE
+    source = json.loads(source_path.read_text(encoding='utf-8'))
     if not isinstance(source, dict) or not source:
         raise RuntimeError('source/epg.json must be a non-empty object keyed by date')
 
-    names = json.loads((ROOT / 'source' / 'channels.json').read_text(encoding='utf-8'))
+    names = json.loads((base / 'source' / 'channels.json').read_text(encoding='utf-8'))
 
     programmes = []
     seen = set()
@@ -60,14 +63,14 @@ def main():
         ET.SubElement(pe, 'title').text = title
     ET.indent(tv, space='  ')
     xml = b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n' + ET.tostring(tv, encoding='utf-8') + b'\n'
-    (ROOT / 'epg.xml').write_bytes(xml)
-    (ROOT / 'epg.xml.gz').write_bytes(gzip.compress(xml, compresslevel=9, mtime=0))
+    (base / 'epg.xml').write_bytes(xml)
+    (base / 'epg.xml.gz').write_bytes(gzip.compress(xml, compresslevel=9, mtime=0))
     dates = sorted(source)
     print('dates', dates[0], '..', dates[-1], 'requested', len(dates))
-    print('source ok', len(stats), 'programmes', len(programmes), 'channels', len(channels_seen), 'xml_bytes', len(xml), 'gz_bytes', (ROOT / 'epg.xml.gz').stat().st_size)
+    print('source ok', len(stats), 'programmes', len(programmes), 'channels', len(channels_seen), 'xml_bytes', len(xml), 'gz_bytes', (base / 'epg.xml.gz').stat().st_size)
     print('per_date', stats)
     # Re-parse as a check.
-    root = ET.parse(ROOT / 'epg.xml').getroot()
+    root = ET.parse(base / 'epg.xml').getroot()
     assert root.tag == 'tv' and len(root.findall('channel')) == len(channels_seen)
     assert len(root.findall('programme')) == len(programmes)
     times = root.findall('programme')
@@ -75,4 +78,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
