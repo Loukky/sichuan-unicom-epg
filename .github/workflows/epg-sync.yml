@@ -4,9 +4,10 @@ on:
   workflow_dispatch:
   schedule:
     # GitHub Actions cron uses UTC; Asia/Shanghai is UTC+8.
-    - cron: "0 17 * * *" # 01:00 next day in Asia/Shanghai
-    - cron: "0 1 * * *"  # 09:00 in Asia/Shanghai
-    - cron: "0 9 * * *"  # 17:00 in Asia/Shanghai
+    # Avoid minute 0: GitHub may delay or drop schedules at peak hour starts.
+    - cron: "5 17 * * *" # 01:05 next day in Asia/Shanghai
+    - cron: "5 1 * * *"  # 09:05 in Asia/Shanghai
+    - cron: "5 9 * * *"  # 17:05 in Asia/Shanghai
 
 permissions:
   contents: write
