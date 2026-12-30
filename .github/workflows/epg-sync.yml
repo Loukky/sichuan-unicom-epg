@@ -3,11 +3,13 @@ name: EPG Sync
 on:
   workflow_dispatch:
   schedule:
-    # GitHub Actions cron uses UTC; Asia/Shanghai is UTC+8.
-    # Avoid minute 0: GitHub may delay or drop schedules at peak hour starts.
-    - cron: "5 17 * * *" # 01:05 next day in Asia/Shanghai
-    - cron: "5 1 * * *"  # 09:05 in Asia/Shanghai
-    - cron: "5 9 * * *"  # 17:05 in Asia/Shanghai
+    # 每 4 小时执行一次（北京时间）
+    - cron: "0 */4 * * *"
+      timezone: "Asia/Shanghai"
+
+    # 原计划：每天 01:05、09:05、17:05
+    # - cron: "5 1,9,17 * * *"
+    #   timezone: "Asia/Shanghai"
 
 permissions:
   contents: write
