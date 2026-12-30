@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     # 每 4 小时执行一次（北京时间）
-    - cron: "0 */4 * * *"
+    - cron: "30 */4 * * *"
       timezone: "Asia/Shanghai"
 
     # 原计划：每天 01:05、09:05、17:05
