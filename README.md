@@ -11,7 +11,14 @@
 - M3U（带本仓库 EPG）：<https://loukky.github.io/sichuan-unicom-epg/sccu-iptv-epg.m3u>
 - M3U（使用 gotonas EPG）：<https://loukky.github.io/sichuan-unicom-epg/sccu-iptv.m3u>
 
-GitHub Pages 暂不可用时可使用 [raw 地址](https://raw.githubusercontent.com/Loukky/sichuan-unicom-epg/main/epg.xml.gz)。
+GitHub Pages 暂不可用时可使用以下 raw 地址：
+
+```text
+gzip：https://raw.githubusercontent.com/Loukky/sichuan-unicom-epg/main/epg.xml.gz
+明文 XML：https://raw.githubusercontent.com/Loukky/sichuan-unicom-epg/main/epg.xml
+M3U（带本仓库 EPG）：https://raw.githubusercontent.com/Loukky/sichuan-unicom-epg/main/sccu-iptv-epg.m3u
+M3U（使用 gotonas EPG）：https://raw.githubusercontent.com/Loukky/sichuan-unicom-epg/main/sccu-iptv.m3u
+```
 
 ## 配合 rtp2httpd 使用
 
