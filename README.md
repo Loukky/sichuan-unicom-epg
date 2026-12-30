@@ -46,6 +46,8 @@ IPTV Sync（GitHub Actions，手动或每天定时触发）
 
 `IPTV Sync`（`.github/workflows/iptv-sync.yml`）每天北京时间 03:17 定时运行，也可以手动运行。采集和生成先在临时目录完成并校验，成功后更新 `sccu-iptv.m3u` 和 `sccu-iptv-epg.m3u` 并部署；失败时不改动仓库，内容没有变化时不创建提交。
 
+两个工作流共用 `.github/workflows/deploy-pages.yml` 部署 Pages，且只在文件实际有变化并成功推送后才上传站点文件和部署；没有更新时直接跳过部署。
+
 脚本只使用 Python 标准库和 Node.js 内置模块，工作流不需要安装第三方包。两个工作流共用 `epg-pages` 并发组，避免提交和 Pages 部署互相竞争。
 
 ## source/epg.json 格式

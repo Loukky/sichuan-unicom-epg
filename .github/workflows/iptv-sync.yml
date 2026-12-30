@@ -20,6 +20,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
     steps:
       - uses: actions/checkout@v7
       - name: Set up Node.js
@@ -48,6 +50,7 @@ jobs:
           cp "$stage/sccu-iptv.m3u" sccu-iptv.m3u
           cp "$stage/sccu-iptv-epg.m3u" sccu-iptv-epg.m3u
       - name: Commit updated playlists
+        id: commit
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -55,26 +58,28 @@ jobs:
           git add sccu-iptv.m3u sccu-iptv-epg.m3u
           if git diff --cached --quiet; then
             echo "M3U playlists unchanged"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Update M3U playlists $(TZ=Asia/Shanghai date '+%F %T')"
             git push
+            echo "updated=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Prepare Pages artifact
+        if: steps.commit.outputs.updated == 'true'
         run: |
           mkdir -p _site
           cp epg.xml epg.xml.gz sccu-iptv.m3u sccu-iptv-epg.m3u _site/
       - uses: actions/configure-pages@v6
+        if: steps.commit.outputs.updated == 'true'
       - uses: actions/upload-pages-artifact@v5
+        if: steps.commit.outputs.updated == 'true'
         with:
           path: _site
 
   deploy:
     needs: sync
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+    if: needs.sync.outputs.updated == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
