@@ -31,20 +31,20 @@ XMLTV 的频道 `id` 使用官方 `ChannelId`，与现有四川 M3U 的 `tvg-id`
 ## 数据流程
 
 ```text
-EPG Sync（GitHub Actions，手动或定时触发）
+Build EPG（GitHub Actions，手动或定时触发）
   -> 从上游获取数据
   -> 整理、校验并更新仓库
   -> 部署 GitHub Pages，订阅地址不变
 
-IPTV Sync（GitHub Actions，手动或每天定时触发）
+Build IPTV（GitHub Actions，手动或每天定时触发）
   -> 从上游获取频道数据
   -> 整理、校验并生成 M3U 播放列表
   -> 更新仓库并部署 GitHub Pages
 ```
 
-`EPG Sync`（`.github/workflows/epg-sync.yml`）按工作流中的定时计划运行，也可以在 Actions 页面手动运行。GitHub 的定时任务可能因平台负载延迟。任一接口请求、响应校验或 XMLTV 构建失败都会使工作流失败，不会改动或提交仓库里的正式数据。频道清单未变化而 EPG 有更新时仍会提交 EPG 更新，反之亦然；两者都有变化时合并在同一次提交中。
+`Build EPG`（`.github/workflows/build-epg.yml`）按工作流中的定时计划运行，也可以在 Actions 页面手动运行。GitHub 的定时任务可能因平台负载延迟。任一接口请求、响应校验或 XMLTV 构建失败都会使工作流失败，不会改动或提交仓库里的正式数据。频道清单未变化而 EPG 有更新时仍会提交 EPG 更新，反之亦然；两者都有变化时合并在同一次提交中。
 
-`IPTV Sync`（`.github/workflows/iptv-sync.yml`）每天北京时间 03:17 定时运行，也可以手动运行。采集和生成先在临时目录完成并校验，成功后更新 `sccu-iptv.m3u` 和 `sccu-iptv-epg.m3u` 并部署；失败时不改动仓库，内容没有变化时不创建提交。
+`Build IPTV`（`.github/workflows/build-iptv.yml`）每天北京时间 03:17 定时运行，也可以手动运行。采集和生成先在临时目录完成并校验，成功后更新 `sccu-iptv.m3u` 和 `sccu-iptv-epg.m3u` 并部署；失败时不改动仓库，内容没有变化时不创建提交。
 
 两个工作流共用 `.github/workflows/deploy-pages.yml` 部署 Pages，且只在文件实际有变化并成功推送后才上传站点文件和部署；没有更新时直接跳过部署。
 
