@@ -84,7 +84,7 @@ jobs:
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site
-          cp epg.xml epg.xml.gz _site/
+          cp epg.xml epg.xml.gz sccu-iptv.m3u sccu-iptv-epg.m3u _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

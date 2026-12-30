@@ -1,13 +1,15 @@
 # 四川联通 IPTV EPG
 
-从四川联通机顶盒使用的 `channelPram` 接口生成的 XMLTV 节目单，供 rtp2httpd、Kodi、APTV、TiviMate 等支持 XMLTV 的播放器使用。
+从四川联通机顶盒使用的 `channelPram` 接口生成的 XMLTV 节目单和 M3U 播放列表，供 rtp2httpd、Kodi、APTV、TiviMate 等播放器使用。
 
-**本仓库只有节目单和原始 EPG JSON，不包含播放源、M3U、回看地址、账号或 Cookie。**
+**本仓库包含节目单、原始 EPG JSON 与生成的 M3U 播放列表，不包含账号或 Cookie。**
 
 ## 订阅地址（保持不变）
 
 - gzip（推荐）：<https://loukky.github.io/sichuan-unicom-epg/epg.xml.gz>
 - 明文 XML：<https://loukky.github.io/sichuan-unicom-epg/epg.xml>
+- M3U（带本仓库 EPG）：<https://loukky.github.io/sichuan-unicom-epg/sccu-iptv-epg.m3u>
+- M3U（使用 gotonas EPG）：<https://loukky.github.io/sichuan-unicom-epg/sccu-iptv.m3u>
 
 GitHub Pages 暂不可用时可使用 [raw 地址](https://raw.githubusercontent.com/Loukky/sichuan-unicom-epg/main/epg.xml.gz)。
 
@@ -28,13 +30,18 @@ EPG Sync（GitHub Actions，手动或定时触发）
   -> 从上游获取数据
   -> 整理、校验并更新仓库
   -> 部署 GitHub Pages，订阅地址不变
+
+IPTV Sync（GitHub Actions，手动或每天定时触发）
+  -> 从上游获取频道数据
+  -> 整理、校验并生成 M3U 播放列表
+  -> 更新仓库并部署 GitHub Pages
 ```
 
-`EPG Sync`（`.github/workflows/epg-sync.yml`）每天北京时间 01:05、09:05、17:05 运行，对应 UTC cron `5 17 * * *`、`5 1 * * *`、`5 9 * * *`；也可以在 Actions 页面手动运行。GitHub 的定时任务可能因平台负载延迟。任一接口请求、响应校验或 XMLTV 构建失败都会使工作流失败，不会改动或提交仓库里的正式数据。频道清单未变化而 EPG 有更新时仍会提交 EPG 更新，反之亦然；两者都有变化时合并在同一次提交中。
+`EPG Sync`（`.github/workflows/epg-sync.yml`）按工作流中的定时计划运行，也可以在 Actions 页面手动运行。GitHub 的定时任务可能因平台负载延迟。任一接口请求、响应校验或 XMLTV 构建失败都会使工作流失败，不会改动或提交仓库里的正式数据。频道清单未变化而 EPG 有更新时仍会提交 EPG 更新，反之亦然；两者都有变化时合并在同一次提交中。
 
-两个 Python 脚本只使用标准库，工作流只安装 Python 解释器，不需要第三方包。
+`IPTV Sync`（`.github/workflows/iptv-sync.yml`）每天北京时间 03:17 定时运行，也可以手动运行。采集和生成先在临时目录完成并校验，成功后更新 `sccu-iptv.m3u` 和 `sccu-iptv-epg.m3u` 并部署；失败时不改动仓库，内容没有变化时不创建提交。
 
-仓库只保留 `EPG Sync` 一个工作流，XMLTV 构建、提交和 Pages 部署都在其中一次完成。
+脚本只使用 Python 标准库和 Node.js 内置模块，工作流不需要安装第三方包。两个工作流共用 `epg-pages` 并发组，避免提交和 Pages 部署互相竞争。
 
 ## source/epg.json 格式
 

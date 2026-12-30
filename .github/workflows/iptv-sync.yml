@@ -1,0 +1,80 @@
+name: IPTV Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions cron uses UTC; 19:17 UTC is 03:17 next day in Asia/Shanghai.
+    - cron: "17 19 * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Serialize runs so commits and Pages deploys do not race with EPG Sync.
+concurrency:
+  group: epg-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          # The collector uses only Node.js built-ins, no npm packages.
+          node-version: "24"
+      - name: Fetch channels and build M3U playlists into staging directory
+        env:
+          UPSTREAM_HOST: ${{ secrets.UPSTREAM_HOST }}
+        run: node fetch_sichuan_iptv.mjs --output-dir "$RUNNER_TEMP/iptv-stage"
+      - name: Validate staged playlists
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/iptv-stage"
+          for file in sccu-iptv.m3u sccu-iptv-epg.m3u; do
+            path="$stage/$file"
+            test -s "$path"
+            head -n 1 "$path" | grep -q '^#EXTM3U '
+            grep -q '^#EXTINF:' "$path"
+          done
+      - name: Promote validated playlists
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/iptv-stage"
+          cp "$stage/sccu-iptv.m3u" sccu-iptv.m3u
+          cp "$stage/sccu-iptv-epg.m3u" sccu-iptv-epg.m3u
+      - name: Commit updated playlists
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sccu-iptv.m3u sccu-iptv-epg.m3u
+          if git diff --cached --quiet; then
+            echo "M3U playlists unchanged"
+          else
+            git commit -m "Update M3U playlists $(TZ=Asia/Shanghai date '+%F %T')"
+            git push
+          fi
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp epg.xml epg.xml.gz sccu-iptv.m3u sccu-iptv-epg.m3u _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
